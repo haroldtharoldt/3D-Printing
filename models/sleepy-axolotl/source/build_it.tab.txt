@@ -1,0 +1,223 @@
+{
+ "title": "Build it",
+ "about": "Print two plates, then glue in the gills",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "17 mm <= gill_right_1.length <= 18 mm",
+  "body.gap = 0.45 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, milky pink",
+   "parts": [
+    "body_pink.part",
+    "leg_front.part",
+    "leg_rear.part",
+    "tail_1.part",
+    "tail_2.part",
+    "tail_tip.part"
+   ],
+   "note": "Main color. Allow extra for color changes",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "{material} filament, apricot",
+   "parts": [
+    "gill.part",
+    "cheeks_apricot.part"
+   ],
+   "note": "Gills and cheeks",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "{material} filament, black",
+   "parts": [
+    "face_black.part"
+   ],
+   "note": "Eyes and smile",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "Gel super glue",
+   "note": "Gap-filling, and labeled for hard plastic",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Fine sandpaper",
+  "Cotton swabs"
+ ],
+ "making": [
+  {
+   "parts": [
+    "body_pink.part",
+    "leg_front.part",
+    "leg_rear.part",
+    "tail_1.part",
+    "tail_2.part",
+    "tail_tip.part",
+    "face_black.part",
+    "cheeks_apricot.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the body plate",
+     "note": "This plate has the body, legs, tail, eyes, smile and cheeks.\nFor two axolotls, copy the whole body on this plate.\nUse no brim and no supports. Keep the prime tower. Leave the walls and infill alone.\nThe download here has the same shape and joints as the lighter chat file, but uses about 7 g more plastic per body.\nSlice first and read the time. Start only if an adult can stay home and awake until it ends.",
+     "do": {
+      "tool": "filament_printer"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gill.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the gills lying flat",
+     "note": "All six are the same, and print in apricot only.\nFor two axolotls, copy them to make 12.\nUse no brim, so the pegs stay clean.",
+     "do": {
+      "tool": "filament_printer"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Free the legs and tail",
+   "note": "Let the plate cool fully, then flex it to release the body.\nRock each leg and tail joint gently until it swings.\nDon't twist the tail, push it past its stops, or lift the axolotl by it.",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "front_right",
+      "front_left",
+      "rear_right",
+      "rear_left",
+      "tail_1",
+      "tail_2",
+      "tail_tip",
+      "face",
+      "cheeks"
+     ],
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Try every gill without glue",
+   "note": "The flat side faces down and out, and each peg fits only that way.\nEach peg goes in about 10 mm.\nIf one is tight, sand the peg lightly.\nTake them all out again.",
+   "show": [
+    "body"
+   ]
+  },
+  {
+   "title": "Glue in the gills",
+   "note": "An adult does this, wearing eye protection, with a window open. Super glue bonds skin in seconds.\nLightly sand each peg.\nPut gel glue on the peg's round and flat sides, not its end.\nPush it all the way in, hold for 30 seconds, and wipe off any extra with a swab.",
+   "moves": [
+    {
+     "add": "gill_right_1",
+     "on": "body",
+     "from": [
+      0.704,
+      0.208,
+      0.679
+     ],
+     "glue": true
+    },
+    {
+     "add": "gill_right_2",
+     "on": "body",
+     "from": [
+      0.552,
+      0.342,
+      0.76
+     ],
+     "glue": true
+    },
+    {
+     "add": "gill_right_3",
+     "on": "body",
+     "from": [
+      0.312,
+      0.407,
+      0.858
+     ],
+     "glue": true
+    },
+    {
+     "add": "gill_left_1",
+     "on": "body",
+     "from": [
+      -0.704,
+      0.208,
+      0.679
+     ],
+     "glue": true
+    },
+    {
+     "add": "gill_left_2",
+     "on": "body",
+     "from": [
+      -0.552,
+      0.342,
+      0.76
+     ],
+     "glue": true
+    },
+    {
+     "add": "gill_left_3",
+     "on": "body",
+     "from": [
+      -0.312,
+      0.407,
+      0.858
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Let the glue cure for 24 hours",
+   "note": "Keep it away from children until then."
+  },
+  {
+   "title": "Pull-check every gill",
+   "note": "An adult pulls each gill hard, straight out, and then pushes it side to side.\nTug each leg and tail piece too.\nIf anything moves or cracks, don't hand it over.\nLoose parts can choke a child, so keep it away from under-3s."
+  },
+  {
+   "title": "Keep it in good shape",
+   "note": "Never lift it by the tail, or push the tail past its stops.\nCheck every gill, leg and tail piece after each drop.\nBin any broken piece, and sand the rough stub smooth before anyone plays with it again."
+  }
+ ],
+ "flexible": [
+  "front_right",
+  "front_left",
+  "rear_right",
+  "rear_left",
+  "tail_1",
+  "tail_2",
+  "tail_tip",
+  "face",
+  "cheeks"
+ ]
+}

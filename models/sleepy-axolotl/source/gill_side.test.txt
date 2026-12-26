@@ -1,0 +1,45 @@
+{
+ "title": "Gill sideways",
+ "format": "5.159",
+ "target": 2,
+ "body": "gill_right_1",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=duhrz302166136261;axis=z;parts=1st8g,5,0 3hrry,1,0 abuu1,1,1 di33l,1,0 hnqe5,2,0 kcsy6,2,0 n4srw,1,0 qfo9f,1,1 ze0i6,1,1;abuu1:contact=-4.015,1.8,-4.015,1.8 -6.925,6.925,-6.925,6.925 -10,20.017,-10,20.017;qfo9f:contact=-4.015,1.8,-4.015,1.651 -6.925,6.925,-6.925,-5.081 -10,20.017,-10,-3.136;ze0i6:contact=-4.015,1.8,-4.015,1.8 -6.925,6.925,-6.925,-4.677 -10,20.017,-10,-4.495;abuu1:material=PLA;#=ssg5k0",
+  "touches": "0=1;0:abuu1=1;1=0",
+  "strength": "formed=",
+  "answer": "source=duhrz302166136261;axis=z;solid=1446577642;strength=3886987456;up=[-0.719,-0.144,0.679];asked=1212194853;seconds=10",
+  "edges": "wxnhv4=z -10~-0.5 -10~3 near min:-10 max:3"
+ },
+ "partBox": [
+  [-4.01,-6.92,-10],
+  [1.8,6.92,20.02]
+ ],
+ "partUp": [-0.719,-0.144,0.679],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Glued peg",
+   "faces": [
+    "peg convex [0,0,1] from [-4,-4,-10] to [1.8,4,3] 0t7z-b7ig-193-3dn7-kasl-@e6px",
+    "peg flat [1,0,0] from [1.8,-3.57,-10] to [1.8,3.57,3] 0t7z-lpm3-100-@k9d2"
+   ],
+   "between": {
+    "z": ["-10 mm","-0.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push",
+   "faces": [
+    "plume freeform [-0.39,0,0.11] from [-4.01,-6.92,2.22] to [1.8,6.92,20.02] 0t7z-lpm3-147"
+   ],
+   "spot": ["-2.52 mm",0,"17.5 mm"],
+   "force": ["20 N",0,0],
+   "supports": false
+  }
+ ]
+}

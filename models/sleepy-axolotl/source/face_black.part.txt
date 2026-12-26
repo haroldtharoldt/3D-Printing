@@ -1,0 +1,36 @@
+partdown 3
+part "Closed eyes and smile, Absolute Black" {
+  material "PLA"
+  color "#1b1b1d"
+  made by print(multicolor: true, walls: 8, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param line = 2.2 mm in 1.6..3 mm "Line width"
+
+  // why: this shape is repeated in the pink, cheeks and face files so the colors meet, so change all three together
+  let skin = formula(g, is: group([
+    ball([0, 6.5 mm, 11 mm], d: [35 mm + 2 * g, 46 mm + 2 * g, 34 mm + 2 * g]),
+    ball([0, 8 mm, 4 mm], d: [33 mm + 2 * g, 42 mm + 2 * g, 20 mm + 2 * g]),
+    ball([0, 19 mm, 5.5 mm], d: [19.5 mm + 2 * g, 19.5 mm + 2 * g, 24 mm + 2 * g]),
+    group([
+      ball([0, -25 mm, 17 mm], d: [54 mm + 2 * g, 46 mm + 2 * g, 42 mm + 2 * g]),
+      ball([16 mm, -31 mm, 11 mm], d: [22 mm + 2 * g, 22 mm + 2 * g, 20 mm + 2 * g], pair: true),
+      ball([0, -26 mm, 5 mm], d: [46 mm + 2 * g, 38 mm + 2 * g, 18 mm + 2 * g])
+    ], blend: 6 mm)
+  ], blend: 5 mm))
+
+  // Two closed eyes and a wide smile, inlaid 2 mm deep
+  face = sculpt([
+    group([
+      skin(0.5 mm),
+      keep(slab(stroke([9 mm, 23 mm], spline([[14 mm, 19.5 mm], [19 mm, 23 mm]]), width: line) + circle(d: line, center: [9 mm, 23 mm]) + circle(d: line, center: [19 mm, 23 mm]), 40 mm, on: xz, at: [0, -45 mm, 0], pair: true)),
+      cut(skin(-2 mm), blend: 0)
+    ], blend: 0),
+    group([
+      skin(0.5 mm),
+      keep(slab(stroke([-11 mm, 15.5 mm], spline([[-6 mm, 11.5 mm], [0, 10 mm], [6 mm, 11.5 mm], [11 mm, 15.5 mm]]), width: line) + circle(d: line, center: [-11 mm, 15.5 mm]) + circle(d: line, center: [11 mm, 15.5 mm]), 40 mm, on: xz, at: [0, -45 mm, 0])),
+      cut(skin(-2 mm), blend: 0)
+    ], blend: 0)
+  ], blend: 0, detail: 0.35 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

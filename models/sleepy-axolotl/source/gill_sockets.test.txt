@@ -1,0 +1,79 @@
+{
+ "title": "Gill sockets pull",
+ "format": "5.159",
+ "target": 2,
+ "body": "body",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dg9vifz2166136261;axis=z;parts=1st8g,6,6 3hrry,1,1 di33l,1,1 hnqe5,2,2 kcsy6,2,2 n4srw,1,1 qfo9f,1,1 ze0i6,1,1;1st8g:contact=-27.9,27.9,-27.9,-27.9,-19.9,3.2,11,15.9,-15.9,-11,-3.2,19.9,27.9,27.9 -48,28.1,-30.6,-30.6,-24.5,-24.5,-23.4,-23.4,-10.8,-10.8,-1.3,-1.3,1.5,1.5 0,38.7,8.5,8.5,14.3,14.3,20.2,20.2,35.1,35.1,38.7,38.7,38.7,38.7;3hrry:contact=-27.9,27.9,-14.3,14.1 -48,28.1,10.5,28.1 0,38.7,0,31.8;di33l:contact=-27.9,27.9,-5.9,27.9 -48,28.1,28.1,28.1 0,38.7,0,22.8;hnqe5:contact=-27.9,27.9,-27.9,10,-10,27.9 -48,28.1,8,8,25.7,25.7 0,38.7,0,0,13.2,13.2;kcsy6:contact=-27.9,27.9,-27.9,10,-10,27.9 -48,28.1,-12.9,-12.9,6.7,6.8 0,38.7,0,0,13.2,13.2;n4srw:contact=-27.9,27.9,14.4,27.9 -48,28.1,28.1,28.1 0,38.7,0,13.1;qfo9f:contact=-27.9,27.9,-20.1,20.1 -48,28.1,-47.7,-35.4 0,38.7,8.9,24.1;ze0i6:contact=-27.9,27.9,-24,24 -48,28.1,-44.2,-35.3 0,38.7,11,18;kcsy6:material=PLA;hnqe5:material=PLA;3hrry:material=PLA;1st8g:layout=2490,22.8,0,-14.8,29.3,55.9,76.1,38.7;#=75ttzt",
+  "touches": "0=0;1=1;1:1st8g=1;2=1;2:1st8g=1;3=1;3:1st8g=1;4=1;4:1st8g=1;5=1;5:1st8g=1;6=1;6:1st8g=1",
+  "strength": "formed=",
+  "answer": "source=dg9vifz2166136261;axis=z;solid=1408267991;strength=427560066;up=[0,0,1];asked=2094475524;seconds=34"
+ },
+ "partBox": [
+  [-27.93,-48.01,0],
+  [27.93,28.1,38.69]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Held belly",
+   "faces": [
+    "floor flat [0,0,-1] from [-21.72,-42.91,0] to [21.71,26.34,0] 0t7z-lpm3-67-@yngr"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Gill right 1",
+   "faces": [
+    "gill_right_1_socket concave [0.7,0.21,0.68] from [16.48,-28.01,8.6] to [27.59,-17.78,22.47] 0t7z-lpm3-125-@dbt5"
+   ],
+   "force": ["63.33 N","18.71 N","61.15 N"],
+   "supports": false
+  },
+  {
+   "name": "Gill left 1",
+   "faces": [
+    "gill_left_1_socket concave [0.7,-0.21,-0.68] from [-27.6,-28.01,8.6] to [-16.48,-17.78,22.47] 0t7z-lpm3-125-@4sy6"
+   ],
+   "force": ["-63.33 N","18.71 N","61.15 N"],
+   "supports": false
+  },
+  {
+   "name": "Gill right 2",
+   "faces": [
+    "gill_right_2_socket concave [0.55,0.34,0.76] from [11.88,-22.12,14.76] to [23.59,-11.44,28.9] 0t7z-lpm3-110-@3d40"
+   ],
+   "force": ["49.71 N","30.78 N","68.42 N"],
+   "supports": false
+  },
+  {
+   "name": "Gill left 2",
+   "faces": [
+    "gill_left_2_socket concave [0.55,-0.34,-0.76] from [-23.59,-22.12,14.76] to [-11.88,-11.44,28.89] 0t7z-lpm3-110-@8x4z"
+   ],
+   "force": ["-49.71 N","30.78 N","68.42 N"],
+   "supports": false
+  },
+  {
+   "name": "Gill right 3",
+   "faces": [
+    "gill_right_3_socket hole [0.31,0.41,0.86] from [3.79,-21.03,21.06] to [13.59,-9.3,34.82] 0t7z-lpm3-115-@1xw7"
+   ],
+   "force": ["28.12 N","36.61 N","77.26 N"],
+   "supports": false
+  },
+  {
+   "name": "Gill left 3",
+   "faces": [
+    "gill_left_3_socket hole [0.31,-0.41,-0.86] from [-13.58,-21.03,21.06] to [-3.79,-9.3,34.82] 0t7z-lpm3-114-@yjoc"
+   ],
+   "force": ["-28.12 N","36.61 N","77.26 N"],
+   "supports": false
+  }
+ ]
+}

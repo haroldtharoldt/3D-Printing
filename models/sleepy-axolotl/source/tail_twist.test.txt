@@ -1,0 +1,39 @@
+{
+ "title": "Tail twist",
+ "format": "5.159",
+ "target": 2,
+ "body": "tail_2",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dg9vifz2166136261;axis=z;parts=1st8g,6,0 3hrry,1,1 abuu1,1,1 hnqe5,2,0 kcsy6,2,0 n4srw,1,1 qfo9f,1,0 ze0i6,1,0;3hrry:contact=-6,29.296,-6,13.878 -9.148,9.973,-9.148,9.973 0,22.814,0,22.814;abuu1:contact=-6,29.296,-6,21.875 -9.148,9.973,-9.148,-2.117 0,22.814,0,22.814;n4srw:contact=-6,29.296,12.028,29.296 -9.148,9.973,-9.148,7.436 0,22.814,0,13.113;3hrry:material=PLA;n4srw:layout=371,0,26.4,-5.9,6.6,35.3,19.1,22.8;#=czcma4",
+  "touches": "0=1;0:3hrry=1;1=1;1:n4srw=1",
+  "strength": "formed=",
+  "answer": "source=dg9vifz2166136261;axis=z;solid=1598655186;strength=427560066;up=[0,0,1];asked=2912892563;seconds=15"
+ },
+ "partBox": [
+  [-6,-9.15,0],
+  [29.3,9.97,22.81]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Held barrel",
+   "faces": [
+    "barrel convex [0,0,1] from [-6,-6,3.8] to [5.3,6,9.4] 0t7z-10xk-132-0r6s-@725p"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Twist",
+   "faces": [
+    "socket hole [0,0,1] from [13.95,-5.45,3.65] to [24.53,5.45,7.45] 0t7z-lpm3-82-@wnt9"
+   ],
+   "torque": ["450 N·mm",0,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+partdown 3
+part "Tail 2, Milky Pink" {
+  material "PLA"
+  color "#f2b8c6"
+  made by print(multicolor: true, walls: 8, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param gap = 0.45 mm in 0.3..0.7 mm "Joint gap"
+  // A plump round tail piece
+  bead = sculpt([
+    // A soft rounded fin along the top
+    slab(ellipse(13.049999999999999 mm, 18 mm), 3.6 mm, on: xz, at: [19.4 mm, 0, 13.80 mm], round: 2.4 mm),
+    ball([19.4 mm, 0, 5.5 mm], d: [17.4 mm, 17.4 mm, 23 mm]),
+    // More bulk on the outside of the curl, where the joint's stop pushes
+    ball([20.099999999999998 mm, 0.8 mm, 5.5 mm], d: [17.6 mm, 17.6 mm, 21 mm], blend: 3 mm),
+    // Round the outer tips of the socket's jaws, so they aren't sharp to touch
+    cut(slab(polygon([[22.337 mm, -7.114 mm], [28.919 mm, -13.252 mm], [35.143 mm, -8.727 mm], [35.683 mm, -1.050 mm], [26.990 mm, 1.279 mm]]), 30 mm, on: xy, at: [0, 0, -5.60 mm]), blend: 0.5 mm),
+    // The mouth: the path the next neck sweeps, with a rounded roof so the jaws don't peel off
+    cut(slab(polygon([[16.486 mm, -1.658 mm], [27.457 mm, -11.888 mm], [33.831 mm, -7.999 mm], [33.751 mm, -0.533 mm], [19.262 mm, 3.350 mm]]), 30 mm, on: xy, at: [0, 0, -5.70 mm], round: 2.5 mm))
+  ], detail: 0.4 mm)
+  // Level the underside so it sits flat on the plate
+  sketch floor_plan on xy { all = rect(200 mm, 200 mm) }
+  floor = cut(floor_plan, depth: 30 mm)
+  // The barrel that turns inside the piece in front
+  sketch barrel_section on xz { barrel = polygon([[0, 0], [4.20 mm, 0], [4.20 mm, 2 mm], [6.0 mm, 3.8 mm], [6.0 mm, 9.40 mm], [1.2 mm, 14.20 mm], [0, 14.20 mm]]) }
+  barrel = revolve(barrel_section, axis: y)
+  // The neck joins the barrel to the rest of the piece
+  sketch neck_section on yz(0 mm) { neck = polygon([[-2.8 mm, 0], [2.8 mm, 0], [2.8 mm, 9.50 mm], [1.50 mm, 10.8 mm], [-1.50 mm, 10.8 mm], [-2.8 mm, 9.50 mm]]) }
+  neck = extrude(neck_section, 19.4 mm)
+  // A barrel-shaped pocket that holds the next piece, open at the bed so it prints without supports
+  sketch socket_section on xz(0 mm) { pocket = polygon([[19.4 mm, -1 mm], [22.900 mm + gap, -1 mm], [22.900 mm + gap, 0.3 mm], [22.600 mm + gap, 0.6 mm], [22.600 mm + gap, 2 mm - gap / 3], [24.400 mm + gap, 3.8 mm - gap / 3], [24.400 mm + gap, 7.00 mm + gap], [20.200 mm, 11.65 mm + gap], [19.4 mm, 11.65 mm + gap]]) }
+  socket = cut(socket_section, axis: y, at: 19.4 mm)
+  // The mouth is the path the neck sweeps and no wider, so its jaws wrap far around the barrel
+  frame socket_edge = place(origin: [19.4 mm, 0 mm, 0], z: [-0.25882, -0.96593, 0], x: [0.96593, -0.25882, 0])
+  sketch socket_mouth_section on socket_edge { mouth = polygon([[0, -1 mm], [12 mm, -1 mm], [12 mm, 9.30 mm], [0, 9.30 mm]]) }
+  socket_mouth = cut(socket_mouth_section, axis: y, angle: 28 deg)
+  // Slope the roof of the mouth outward, so it prints without supports
+  frame socket_roof_edge = place(origin: [19.4 mm, 0 mm, 0], z: [-0.29237, -0.95630, 0], x: [0.95630, -0.29237, 0])
+  sketch socket_roof_section on socket_roof_edge { roof = polygon([[8 mm, 9.20 mm], [12 mm, 9.20 mm], [12 mm, 13.30 mm], [8 mm, 9.30 mm]]) }
+  socket_roof = cut(socket_roof_section, axis: y, angle: 24 deg)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame next_pin = place(origin: [19.4 mm, 0, 0], z: [0, 0, 1], x: [0.76604, -0.64279, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

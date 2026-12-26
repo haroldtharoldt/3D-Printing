@@ -1,0 +1,117 @@
+partdown 3
+part "Body, Milky Pink" {
+  material "PLA"
+  color "#f2b8c6"
+  made by print(multicolor: true, walls: 8, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param gap = 0.45 mm in 0.3..0.7 mm "Joint gap"
+  // why: this shape is repeated in the pink, cheeks and face files so the colors meet, so change all three together
+  let skin = formula(g, is: group([
+    ball([0, 6.5 mm, 11 mm], d: [35 mm + 2 * g, 46 mm + 2 * g, 34 mm + 2 * g]),
+    ball([0, 8 mm, 4 mm], d: [33 mm + 2 * g, 42 mm + 2 * g, 20 mm + 2 * g]),
+    ball([0, 19 mm, 5.5 mm], d: [19.5 mm + 2 * g, 19.5 mm + 2 * g, 24 mm + 2 * g]),
+    group([
+      ball([0, -25 mm, 17 mm], d: [54 mm + 2 * g, 46 mm + 2 * g, 42 mm + 2 * g]),
+      ball([16 mm, -31 mm, 11 mm], d: [22 mm + 2 * g, 22 mm + 2 * g, 20 mm + 2 * g], pair: true),
+      ball([0, -26 mm, 5 mm], d: [46 mm + 2 * g, 38 mm + 2 * g, 18 mm + 2 * g])
+    ], blend: 6 mm)
+  ], blend: 5 mm))
+
+  // The sleepy body: big head, plump belly and a round boss behind each leg
+  figure = sculpt([
+    skin(0 mm),
+    slab(circle(d: 18 mm, center: [0 mm, 6.4 mm]), 12 mm, on: yz, at: [11.5 mm, 0, 0], pair: true, blend: 2 mm),
+    slab(circle(d: 18 mm, center: [19 mm, 6.4 mm]), 12 mm, on: yz, at: [11.5 mm, 0, 0], pair: true, blend: 2 mm),
+    // Ease the back of the head into the flat sides, so no ledge is left in front of the legs
+    cut(slab(polygon([[16.3 mm, -4 mm], [16.3 mm, -7 mm], [19.5 mm, -11 mm], [26 mm, -15 mm], [60 mm, -15 mm], [60 mm, -4 mm]]), 100 mm, on: xy, at: [0, 0, 0], pair: true), blend: 5 mm),
+    // Flat sides for the legs to swing past, with rounded rims and rear corners, the same left and right
+    cut(slab(rect(40 mm, 74 mm, center: [36.5 mm, 33 mm]), 100 mm, on: xy, at: [0, 0, 0], pair: true), blend: 2.2 mm),
+    // The mouth: the path the next neck sweeps, with a rounded roof so the jaws don't peel off
+    cut(slab(polygon([[3.766 mm, 16.321 mm], [6.370 mm, 31.093 mm], [0.000 mm, 34.500 mm], [-6.370 mm, 31.093 mm], [-3.766 mm, 16.321 mm]]), 30 mm, on: xy, at: [0, 0, -3.30 mm], round: 2.5 mm))
+    ,// Gentle freckle bumps on the head and back
+    raise(slab(circle(d: 7 mm, center: [-3 mm, -31 mm]) + circle(d: 5 mm, center: [5.5 mm, -27 mm]) + circle(d: 4 mm, center: [-1 mm, -22 mm]) + circle(d: 7 mm, center: [6 mm, 5 mm]) + circle(d: 5 mm, center: [-7 mm, 7 mm]) + circle(d: 6 mm, center: [-6 mm, 17 mm]) + circle(d: 4.5 mm, center: [7 mm, 16 mm]), 60 mm, on: xy, at: [0, 0, 44 mm]), by: 0.7 mm, blend: 1 mm)
+  ], blend: 3 mm, detail: 0.5 mm)
+  // Level the underside so it sits flat on the plate
+  sketch floor_plan on xy { all = rect(200 mm, 200 mm) }
+  floor = cut(floor_plan, depth: 30 mm)
+  // Room for the tail to swing the same way to each side
+  frame sweep_edge = place(origin: [0, 18 mm, 0], z: [0.70711, 0.70711, 0], x: [-0.70711, 0.70711, 0])
+  sketch sweep_section on sweep_edge { room = rect(20 mm, 26 mm, center: [19.9 mm, 12 mm]) }
+  tail_room = cut(sweep_section, axis: y, angle: 90 deg)
+  // Front hip pockets: each holds a leg's wide disc behind a 3 mm lip
+  sketch front_hip_section on xy(6.4 mm) {
+    right_hip = polygon([[10 mm - 1 * gap, 0 mm], [10 mm - 1 * gap, 6.7 mm + gap], [13 mm + 1 * gap, 6.7 mm + gap], [13 mm + 1 * gap, 4.2 mm + gap], [22 mm, 4.2 mm + gap], [22 mm, 0 mm]])
+    left_hip = polygon([[-10 mm - -1 * gap, 0 mm], [-10 mm - -1 * gap, 6.7 mm + gap], [-13 mm + -1 * gap, 6.7 mm + gap], [-13 mm + -1 * gap, 4.2 mm + gap], [-22 mm, 4.2 mm + gap], [-22 mm, 0 mm]])
+  }
+  front_hips = cut(front_hip_section, axis: x, at: 0 mm)
+  // Extra room at the bed, where the first layer spreads
+  sketch front_relief_plan on xy(0.4 mm) {
+    right_relief = rect(4.5 mm, 7 mm, center: [11.5 mm, 0 mm])
+    left_relief = rect(4.5 mm, 7 mm, center: [-11.5 mm, 0 mm])
+  }
+  front_relief = cut(front_relief_plan, depth: 5 mm)
+  // Rear hip pockets: each holds a leg's wide disc behind a 3 mm lip
+  sketch rear_hip_section on xy(6.4 mm) {
+    right_hip = polygon([[10 mm - 1 * gap, 19 mm], [10 mm - 1 * gap, 25.7 mm + gap], [13 mm + 1 * gap, 25.7 mm + gap], [13 mm + 1 * gap, 23.2 mm + gap], [22 mm, 23.2 mm + gap], [22 mm, 19 mm]])
+    left_hip = polygon([[-10 mm - -1 * gap, 19 mm], [-10 mm - -1 * gap, 25.7 mm + gap], [-13 mm + -1 * gap, 25.7 mm + gap], [-13 mm + -1 * gap, 23.2 mm + gap], [-22 mm, 23.2 mm + gap], [-22 mm, 19 mm]])
+  }
+  rear_hips = cut(rear_hip_section, axis: x, at: 19 mm)
+  // Extra room at the bed, where the first layer spreads
+  sketch rear_relief_plan on xy(0.4 mm) {
+    right_relief = rect(4.5 mm, 7 mm, center: [11.5 mm, 19 mm])
+    left_relief = rect(4.5 mm, 7 mm, center: [-11.5 mm, 19 mm])
+  }
+  rear_relief = cut(rear_relief_plan, depth: 5 mm)
+  // A barrel-shaped pocket that holds the next piece, open at the bed so it prints without supports
+  sketch tail_socket_section on xz(-18 mm) { pocket = polygon([[0 mm, -1 mm], [4.800 mm + gap, -1 mm], [4.800 mm + gap, 0.3 mm], [4.500 mm + gap, 0.6 mm], [4.500 mm + gap, 2 mm - gap / 3], [6.300 mm + gap, 3.8 mm - gap / 3], [6.300 mm + gap, 9.40 mm + gap], [0.800 mm, 15.35 mm + gap], [0 mm, 15.35 mm + gap]]) }
+  tail_socket = cut(tail_socket_section, axis: y, at: 0 mm)
+  // The mouth is the path the neck sweeps and no wider, so its jaws wrap far around the barrel
+  frame tail_socket_edge = place(origin: [0 mm, 18 mm, 0], z: [0.98481, 0.17365, 0], x: [-0.17365, 0.98481, 0])
+  sketch tail_socket_mouth_section on tail_socket_edge { mouth = polygon([[0, -1 mm], [12 mm, -1 mm], [12 mm, 11.70 mm], [0, 11.70 mm]]) }
+  tail_socket_mouth = cut(tail_socket_mouth_section, axis: y, angle: 20 deg)
+  // Slope the roof of the mouth outward, so it prints without supports
+  frame tail_socket_roof_edge = place(origin: [0 mm, 18 mm, 0], z: [0.99027, 0.13917, 0], x: [-0.13917, 0.99027, 0])
+  sketch tail_socket_roof_section on tail_socket_roof_edge { roof = polygon([[8 mm, 11.60 mm], [12 mm, 11.60 mm], [12 mm, 15.70 mm], [8 mm, 11.70 mm]]) }
+  tail_socket_roof = cut(tail_socket_roof_section, axis: y, angle: 16 deg)
+  // Ease the outer tips of the socket's jaws, so they aren't sharp to touch
+  sketch jaw_ease_plan on xy(11.70 mm) {
+    right_jaw = polygon([[5.2237 mm, 28.0455 mm], [8.5229 mm, 27.4638 mm], [5.4673 mm, 25.9717 mm], [4.8765 mm, 26.0759 mm]])
+    left_jaw = polygon([[-4.8765 mm, 26.0759 mm], [-5.4673 mm, 25.9717 mm], [-8.5229 mm, 27.4638 mm], [-5.2237 mm, 28.0455 mm]])
+  }
+  jaw_ease = cut(jaw_ease_plan, depth: 14 mm)
+  // Make room for the other colors, so they key into the pink
+  cheek_seats = cut(import: "cheeks_apricot.part")
+  face_seats = cut(import: "face_black.part")
+  // Blind sockets for the six gills, each with a flat side to match the peg
+  frame gill_right_1_top = place(origin: [36.636 mm, -18.823 mm, 27.151 mm], z: [0.70362, 0.20791, 0.67948], x: [0.69466, 0.00000, -0.71934])
+  sketch gill_right_1_plan on gill_right_1_top { hole = circle(d: 8.4 mm) - rect(4 mm, 12 mm, center: [4.0 mm, 0]) }
+  gill_right_1_socket = cut(gill_right_1_plan, depth: 24.4 mm)
+  frame gill_left_1_top = place(origin: [-36.636 mm, -18.823 mm, 27.151 mm], z: [-0.70362, 0.20791, 0.67948], x: [-0.69466, 0.00000, -0.71934])
+  sketch gill_left_1_plan on gill_left_1_top { hole = circle(d: 8.4 mm) - rect(4 mm, 12 mm, center: [4.0 mm, 0]) }
+  gill_left_1_socket = cut(gill_left_1_plan, depth: 24.4 mm)
+  frame gill_right_2_top = place(origin: [28.862 mm, -9.822 mm, 35.510 mm], z: [0.55234, 0.34202, 0.76023], x: [0.80902, 0.00000, -0.58779])
+  sketch gill_right_2_plan on gill_right_2_top { hole = circle(d: 8.4 mm) - rect(4 mm, 12 mm, center: [4.0 mm, 0]) }
+  gill_right_2_socket = cut(gill_right_2_plan, depth: 24.4 mm)
+  frame gill_left_2_top = place(origin: [-28.862 mm, -9.822 mm, 35.510 mm], z: [-0.55234, 0.34202, 0.76023], x: [-0.80902, 0.00000, -0.58779])
+  sketch gill_left_2_plan on gill_left_2_top { hole = circle(d: 8.4 mm) - rect(4 mm, 12 mm, center: [4.0 mm, 0]) }
+  gill_left_2_socket = cut(gill_left_2_plan, depth: 24.4 mm)
+  frame gill_right_3_top = place(origin: [15.406 mm, -7.265 mm, 44.104 mm], z: [0.31245, 0.40674, 0.85845], x: [0.93969, 0.00000, -0.34202])
+  sketch gill_right_3_plan on gill_right_3_top { hole = circle(d: 8.4 mm) - rect(4 mm, 12 mm, center: [4.0 mm, 0]) }
+  gill_right_3_socket = cut(gill_right_3_plan, depth: 24.4 mm)
+  frame gill_left_3_top = place(origin: [-15.406 mm, -7.265 mm, 44.104 mm], z: [-0.31245, 0.40674, 0.85845], x: [-0.93969, 0.00000, -0.34202])
+  sketch gill_left_3_plan on gill_left_3_top { hole = circle(d: 8.4 mm) - rect(4 mm, 12 mm, center: [4.0 mm, 0]) }
+  gill_left_3_socket = cut(gill_left_3_plan, depth: 24.4 mm)
+  frame gill_right_1 = place(origin: [26.785 mm, -21.734 mm, 17.638 mm], z: [0.70362, 0.20791, 0.67948], x: [0.69466, 0.00000, -0.71934])
+  frame gill_left_1 = place(origin: [-26.785 mm, -21.734 mm, 17.638 mm], z: [-0.70362, 0.20791, 0.67948], x: [-0.69466, 0.00000, -0.71934])
+  frame gill_right_2 = place(origin: [21.130 mm, -14.610 mm, 24.867 mm], z: [0.55234, 0.34202, 0.76023], x: [0.80902, 0.00000, -0.58779])
+  frame gill_left_2 = place(origin: [-21.130 mm, -14.610 mm, 24.867 mm], z: [-0.55234, 0.34202, 0.76023], x: [-0.80902, 0.00000, -0.58779])
+  frame gill_right_3 = place(origin: [11.031 mm, -12.959 mm, 32.086 mm], z: [0.31245, 0.40674, 0.85845], x: [0.93969, 0.00000, -0.34202])
+  frame gill_left_3 = place(origin: [-11.031 mm, -12.959 mm, 32.086 mm], z: [-0.31245, 0.40674, 0.85845], x: [-0.93969, 0.00000, -0.34202])
+  frame front_right = place(origin: [14 mm, 0 mm, 6.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame front_left = place(origin: [-14 mm, 0 mm, 6.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rear_right = place(origin: [14 mm, 19 mm, 6.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rear_left = place(origin: [-14 mm, 19 mm, 6.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame tail_pin = place(origin: [0, 18 mm, 0], z: [0, 0, 1], x: [0.12187, 0.99255, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

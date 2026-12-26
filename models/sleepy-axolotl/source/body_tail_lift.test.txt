@@ -1,0 +1,68 @@
+{
+ "title": "Body tail lift",
+ "format": "5.159",
+ "target": 2,
+ "body": "body",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dg9vifz2166136261;axis=z;parts=1st8g,6,6 3hrry,1,1 di33l,1,1 hnqe5,2,2 kcsy6,2,2 n4srw,1,1 qfo9f,1,1 ze0i6,1,1;1st8g:contact=-27.9,27.9,-27.9,-27.9,-19.9,3.2,11,15.9,-15.9,-11,-3.2,19.9,27.9,27.9 -48,28.1,-30.6,-30.6,-24.5,-24.5,-23.4,-23.4,-10.8,-10.8,-1.3,-1.3,1.5,1.5 0,38.7,8.5,8.5,14.3,14.3,20.2,20.2,35.1,35.1,38.7,38.7,38.7,38.7;3hrry:contact=-27.9,27.9,-14.3,14.1 -48,28.1,10.5,28.1 0,38.7,0,31.8;di33l:contact=-27.9,27.9,-5.9,27.9 -48,28.1,28.1,28.1 0,38.7,0,22.8;hnqe5:contact=-27.9,27.9,-27.9,10,-10,27.9 -48,28.1,8,8,25.7,25.7 0,38.7,0,0,13.2,13.2;kcsy6:contact=-27.9,27.9,-27.9,10,-10,27.9 -48,28.1,-12.9,-12.9,6.7,6.8 0,38.7,0,0,13.2,13.2;n4srw:contact=-27.9,27.9,14.4,27.9 -48,28.1,28.1,28.1 0,38.7,0,13.1;qfo9f:contact=-27.9,27.9,-20.1,20.1 -48,28.1,-47.7,-35.4 0,38.7,8.9,24.1;ze0i6:contact=-27.9,27.9,-24,24 -48,28.1,-44.2,-35.3 0,38.7,11,18;kcsy6:material=PLA;hnqe5:material=PLA;3hrry:material=PLA;3hrry:layout=1230,0,-0.1,31.1,15.9,55.9,76.1,38.7;#=z0ty0h",
+  "touches": "0=0;1=1;1:3hrry=1;2=1;2:3hrry=1;3=1;3:3hrry=1;4=1;4:3hrry=1",
+  "strength": "formed=",
+  "answer": "source=dg9vifz2166136261;axis=z;solid=1408267991;strength=427560066;up=[0,0,1];asked=1600070541;seconds=36",
+  "edges": "1h9ju1u=x 0.39~0.39 -1.62~1.62 middle min0:0.85 max1:-0.85,y 25.58~25.58 22.83~27.21 near min2:25.92 min:22.83,z 11.7~11.7 11.7~11.7 near min:11.7 min:11.7|tail_socket_mouth flat [-0.98,0.17,0] from [0.85,22.83,11.69] to [1.62,27.21,11.7] 0t7z-lpm3-1-@w602|tail_socket_mouth flat [0.98,0.17,0] from [-1.62,22.83,11.69] to [-0.85,27.19,11.7] 0t7z-lpm3-1-@qyh3|tail_socket_roof convex [0,0,1] from [-1.11,25.92,11.7] to [1.11,26,11.7] 0t7z-lpm3-1-@9gd3;17wkt5h=x -2.93~-2.93 -6.75~6.75 middle min0:-4.95 max1:-0.85,y 12.93~12.93 11.25~22.67 near min0:13.05 min:11.25,z 2.75~2.75 1.85~3.65 middle min:1.85 max:3.65|tail_socket hole [0,0,1] from [-4.95,13.05,0.6] to [4.95,20.19,1.85] 0t7z-beti-35-hoeh-82vm-@6ra4|figure freeform [0.75,0.14,-0.32] from [-5.87,20.19,0] to [-0.85,27.8,11.79] 0t7z-nq4e-70-6wna-z73t;1o9sje0=x 4.48~4.48 -6.75~6.75 near max0:4.95 min1:0.85,y 14.24~14.24 11.25~22.67 near min0:13.05 max0:20.19,z 2.75~2.75 1.85~3.65 middle min:1.85 max:3.65|tail_socket hole [0,0,1] from [-4.95,13.05,0.6] to [4.95,20.19,1.85] 0t7z-beti-35-hoeh-82vm-@6ra4|figure freeform [-0.75,0.14,-0.32] from [0.85,20.19,0] to [5.86,27.8,11.79] 0t7z-xghk-70-dhz5-z73t"
+ },
+ "partBox": [
+  [-27.93,-48.01,0],
+  [27.93,28.1,38.69]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Held belly",
+   "faces": [
+    "floor flat [0,0,-1] from [-21.72,-42.91,0] to [21.71,26.34,0] 0t7z-lpm3-67-@yngr"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Roof 1",
+   "faces": [
+    "tail_socket_mouth flat [0,0,-1] from [-1.62,22.83,11.7] to [1.62,27.21,11.7] 0t7z-lpm3-55-@kxpm"
+   ],
+   "spot": ["0.39 mm","25.58 mm","11.7 mm"],
+   "force": [0,0,"51.3 N"],
+   "supports": false
+  },
+  {
+   "name": "Roof 2",
+   "faces": [
+    "figure freeform [0.75,0.14,-0.32] from [-5.87,20.19,0] to [-0.85,27.8,11.79] 0t7z-nq4e-70-6wna-z73t"
+   ],
+   "spot": ["-2.96 mm","24.99 mm","11.7 mm"],
+   "force": [0,0,"51.3 N"],
+   "supports": false
+  },
+  {
+   "name": "Lip 1",
+   "faces": [
+    "tail_socket curved [0,0.25,0.71] from [-6.75,11.25,1.85] to [6.75,22.67,3.65] 0t7z-lw2x-43-m6xg-duj0-@8zp5"
+   ],
+   "spot": ["-2.93 mm","12.93 mm","2.75 mm"],
+   "force": [0,0,"-38.8 N"],
+   "supports": false
+  },
+  {
+   "name": "Lip 2",
+   "faces": [
+    "tail_socket curved [0,0.25,0.71] from [-6.75,11.25,1.85] to [6.75,22.67,3.65] 0t7z-lw2x-43-m6xg-duj0-@8zp5"
+   ],
+   "spot": ["4.48 mm","14.24 mm","2.75 mm"],
+   "force": [0,0,"-38.8 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "about": "Lift its legs, wag its tail, nap with a kitten",
+ "design": {},
+ "actors": {
+  "kitten": {
+   "model": "kitten",
+   "at": [
+    "420 mm",
+    "110 mm",
+    0
+   ],
+   "facing": "180 deg"
+  }
+ },
+ "props": {
+  "book": {
+   "model": "book",
+   "at": [
+    "-155 mm",
+    "55 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "8 deg"
+   ]
+  }
+ },
+ "grips": {
+  "design": {
+   "kind": "claw",
+   "at": [
+    0,
+    "12 mm",
+    "22 mm"
+   ],
+   "from": [
+    0,
+    0.35,
+    1
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "tail_tip": {
+   "kind": "pinch",
+   "at": [
+    "15 mm",
+    0,
+    "5 mm"
+   ],
+   "from": [
+    0.5,
+    0,
+    1
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  },
+  "front_right": {
+   "kind": "pinch",
+   "at": [
+    "27 mm",
+    "-3 mm",
+    "5 mm"
+   ],
+   "from": [
+    1,
+    -0.3,
+    0.6
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "rear_right": {
+   "kind": "pinch",
+   "at": [
+    "27 mm",
+    "18 mm",
+    "5 mm"
+   ],
+   "from": [
+    1,
+    -0.3,
+    0.6
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "14 deg",
+   "11 deg"
+  ],
+  "at": [
+   "20 mm",
+   0,
+   "45 mm"
+  ],
+  "span": "380 mm"
+ },
+ "scenes": [
+  {
+   "title": "Wag and wave",
+   "duration": "8 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "all.xsize <= 95 mm",
+    "all.ysize <= 120 mm"
+   ],
+   "actors": {},
+   "camera": {
+    "from": [
+     "60 deg",
+     "12 deg"
+    ],
+    "at": [
+     "8 mm",
+     "5 mm",
+     "18 mm"
+    ],
+    "span": "210 mm"
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.8 s",
+     "drive": "front_right_leg",
+     "to": "-50 deg",
+     "most": "0.05 N\u00b7m",
+     "button": "Wave a leg"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.8 s",
+     "drive": "front_right_leg",
+     "to": "0 deg",
+     "most": "0.05 N\u00b7m"
+    },
+    {
+     "t": "3 s",
+     "for": "0.9 s",
+     "drive": "tail_base",
+     "to": "16 deg",
+     "most": "0.05 N\u00b7m",
+     "button": "Wag the tail"
+    },
+    {
+     "t": "3 s",
+     "for": "0.9 s",
+     "drive": "tail_middle",
+     "to": "28 deg",
+     "most": "0.05 N\u00b7m"
+    },
+    {
+     "t": "3 s",
+     "for": "0.9 s",
+     "drive": "tail_end",
+     "to": "24 deg",
+     "most": "0.05 N\u00b7m"
+    },
+    {
+     "t": "4.2 s",
+     "for": "0.9 s",
+     "drive": "tail_base",
+     "to": "0 deg",
+     "most": "0.05 N\u00b7m"
+    },
+    {
+     "t": "4.2 s",
+     "for": "0.9 s",
+     "drive": "tail_middle",
+     "to": "0 deg",
+     "most": "0.05 N\u00b7m"
+    },
+    {
+     "t": "4.2 s",
+     "for": "0.9 s",
+     "drive": "tail_end",
+     "to": "0 deg",
+     "most": "0.05 N\u00b7m"
+    }
+   ]
+  },
+  {
+   "title": "Nap buddies",
+   "duration": "11 s",
+   "expect": [
+    "design on book",
+    "design stays upright"
+   ],
+   "inputs": [
+    "all.xsize <= 95 mm",
+    "all.ysize <= 120 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "2 s",
+     "carry": "design",
+     "to": [
+      "book",
+      0,
+      "-10 mm",
+      "30 mm"
+     ],
+     "lift": "40 mm",
+     "button": "Set it on the book"
+    },
+    {
+     "t": "3.6 s",
+     "for": "3 s",
+     "actor": "kitten",
+     "to": [
+      "120 mm",
+      "30 mm",
+      0
+     ],
+     "facing": "185 deg",
+     "button": "Call the kitten"
+    },
+    {
+     "t": "6.8 s",
+     "for": "1.2 s",
+     "actor": "kitten",
+     "look": "design"
+    },
+    {
+     "t": "8.2 s",
+     "for": "2 s",
+     "actor": "kitten",
+     "pose": "sleep"
+    }
+   ]
+  },
+  {
+   "title": "Ball bump",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "all.xsize <= 95 mm"
+   ],
+   "actors": {},
+   "props": {
+    "ball": {
+     "model": "tennis_ball",
+     "at": [
+      "170 mm",
+      "-15 mm",
+      0
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.3 s",
+     "push": [
+      "ball",
+      0,
+      0,
+      "33 mm"
+     ],
+     "force": [
+      "-0.25 N",
+      0,
+      0
+     ],
+     "button": "Roll the ball"
+    }
+   ]
+  }
+ ]
+}

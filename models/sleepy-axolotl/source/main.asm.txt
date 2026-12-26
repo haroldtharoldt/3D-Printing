@@ -1,0 +1,41 @@
+partdown 3
+assembly "Sleepy baby axolotl" {
+  use body = part("body_pink.part")
+  use cheeks = part("cheeks_apricot.part")
+  use face = part("face_black.part")
+  use front_right = part("leg_front.part")
+  use front_left = part("leg_front.part", mirror: yz)
+  use rear_right = part("leg_rear.part")
+  use rear_left = part("leg_rear.part", mirror: yz)
+  use gill_right_1 = part("gill.part")
+  use gill_right_2 = part("gill.part")
+  use gill_right_3 = part("gill.part")
+  use gill_left_1 = part("gill.part")
+  use gill_left_2 = part("gill.part")
+  use gill_left_3 = part("gill.part")
+  use tail_1 = part("tail_1.part")
+  use tail_2 = part("tail_2.part")
+  use tail_tip = part("tail_tip.part")
+  // The colors share one origin and print together with the legs and tail, already assembled
+  joint cheeks_in = fixed(body.base, cheeks.base, same_way: true)
+  joint face_in = fixed(body.base, face.base, same_way: true)
+  // The six gills are all the same, and glue into the head
+  joint gill_right_1_in = fixed(body.gill_right_1, gill_right_1.root, same_way: true)
+  joint gill_right_2_in = fixed(body.gill_right_2, gill_right_2.root, same_way: true)
+  joint gill_right_3_in = fixed(body.gill_right_3, gill_right_3.root, same_way: true)
+  joint gill_left_1_in = fixed(body.gill_left_1, gill_left_1.root, same_way: true)
+  joint gill_left_2_in = fixed(body.gill_left_2, gill_left_2.root, same_way: true)
+  joint gill_left_3_in = fixed(body.gill_left_3, gill_left_3.root, same_way: true)
+  // Each leg swings up and down on its own hip: below 0 is up
+  joint front_right_leg = revolute(body.front_right, front_right.hip_right, same_way: true, limit: -60..70 deg, at: 0 deg)
+  joint front_left_leg = revolute(body.front_left, front_left.hip_left, same_way: true, limit: -60..70 deg, at: 0 deg)
+  joint rear_right_leg = revolute(body.rear_right, rear_right.hip_right, same_way: true, limit: -60..70 deg, at: 0 deg)
+  joint rear_left_leg = revolute(body.rear_left, rear_left.hip_left, same_way: true, limit: -60..70 deg, at: 0 deg)
+  // The tail bends sideways in three places
+  joint tail_base = revolute(body.tail_pin, tail_1.pin, same_way: true, limit: -3..17 deg, at: 0 deg)
+  joint tail_middle = revolute(tail_1.next_pin, tail_2.pin, same_way: true, limit: -3..29 deg, at: 0 deg)
+  joint tail_end = revolute(tail_2.next_pin, tail_tip.pin, same_way: true, limit: -3..25 deg, at: 0 deg)
+  pose nap = [front_right_leg: 0 deg, front_left_leg: 0 deg, rear_right_leg: 0 deg, rear_left_leg: 0 deg, tail_base: 0 deg, tail_middle: 0 deg, tail_end: 0 deg]
+  pose wag = [tail_base: 17 deg, tail_middle: 29 deg, tail_end: 25 deg]
+  pose stand = [front_right_leg: 60 deg, front_left_leg: 60 deg, rear_right_leg: 60 deg, rear_left_leg: 60 deg]
+}

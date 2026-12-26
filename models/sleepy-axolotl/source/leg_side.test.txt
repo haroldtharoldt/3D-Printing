@@ -1,0 +1,41 @@
+{
+ "title": "Leg crosswise",
+ "format": "5.159",
+ "target": 2,
+ "body": "front_right",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dg9vifz2166136261;axis=z;parts=1st8g,6,1 3hrry,1,0 abuu1,1,1 di33l,1,0 hnqe5,2,0 kcsy6,1,0 n4srw,1,0 qfo9f,1,0 ze0i6,1,0;1st8g:contact=10,34.918,15.924,34.918 -12.936,6.745,-12.936,-10.799 0,13.152,8.548,13.152;abuu1:contact=10,34.918,10,27.93 -12.936,6.745,-12.936,6.745 0,13.152,0,13.152;abuu1:material=PLA;#=x2zoeh",
+  "touches": "0=1;0:abuu1=1;1=0",
+  "strength": "formed=",
+  "answer": "source=dg9vifz2166136261;axis=z;solid=929601142;strength=427560066;up=[0,0,1];asked=3225280741;seconds=14"
+ },
+ "partBox": [
+  [10,-12.94,0],
+  [34.92,6.75,13.15]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Hip disc",
+   "faces": [
+    "hip flat [-1,0,0] from [10,-6.7,0] to [10,6.7,13.1] 0t7z-lpm3-80-@tgg4",
+    "hip flat [1,0,0] from [13,-6.7,0] to [13,6.7,13.1] 0t7z-lpm3-48-@8ubq"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Foot",
+   "faces": [
+    "leg freeform [0.18,0,0.13] from [17,-12.94,0] to [34.92,6.75,13.15] 0t7z-lpm3-191"
+   ],
+   "spot": ["31.18 mm","-3.01 mm","6.07 mm"],
+   "force": [0,"67 N",0],
+   "supports": false
+  }
+ ]
+}

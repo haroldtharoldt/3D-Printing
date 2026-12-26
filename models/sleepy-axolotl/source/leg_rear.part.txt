@@ -1,0 +1,28 @@
+partdown 3
+part "Rear leg, Milky Pink" {
+  material "PLA"
+  color "#f2b8c6"
+  made by print(multicolor: true, walls: 8, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A stubby leg with three toes, flat on the side that meets the body
+  leg = sculpt([
+    limb([[19.5 mm, 19 mm, 6.4 mm], [23.5 mm, 18.40 mm, 6 mm], [27 mm, 16.9 mm, 3.4 mm]], d: [13.4 mm, 12.6 mm, 9.5 mm]),
+    group([
+      ball([-3.4 mm, -4.6 mm, 2 mm], d: [4.6 mm, 6 mm, 5 mm]),
+      ball([0.2 mm, -5.6 mm, 2 mm], d: [4.6 mm, 6 mm, 5 mm]),
+      ball([3.8 mm, -4.2 mm, 2 mm], d: [4.6 mm, 6 mm, 5 mm])
+    ], at: [27.5 mm, 16.4 mm, 0], turn: [0, 0, 20 deg], blend: 1 mm)
+  ], blend: 1 mm, detail: 0.4 mm)
+  sketch inner_plan on xy { inner = rect(20 mm, 60 mm, center: [7 mm, 19 mm]) }
+  inner_side = cut(inner_plan)
+  // The hip: a neck through the body's lip, and a wide disc behind it that turns but can't pull out
+  sketch hip_section on xy(6.4 mm) { hip = polygon([[10 mm, 19 mm], [10 mm, 25.7 mm], [13 mm, 25.7 mm], [13 mm, 23.2 mm], [19 mm, 23.2 mm], [19 mm, 19 mm]]) }
+  hip = revolve(hip_section, axis: x, at: 19 mm)
+  // Level the underside so it sits flat on the plate
+  sketch floor_plan on xy { all = rect(200 mm, 200 mm) }
+  floor = cut(floor_plan, depth: 30 mm)
+  frame hip_right = place(origin: [14 mm, 19 mm, 6.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  // The left leg is the mirror image, so its axis starts out reversed
+  frame hip_left = place(origin: [14 mm, 19 mm, 6.4 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

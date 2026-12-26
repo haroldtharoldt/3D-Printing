@@ -1,0 +1,26 @@
+partdown 3
+part "Gill, Apricot" {
+  material "PLA"
+  color "#f7a873"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 17.5 mm in 14..19 mm "Gill length"
+
+  let barb = formula(way, h, r, is: limb([[0, 0, h], [0, 0.91 * way * r, h + r * 1.1]], d: [4.4 mm, 3.8 mm]))
+  // A feathery plume, the same for all six gills
+  plume = sculpt([
+    limb([[0, 0, 2.6 mm], [0, 0, length]], d: [8 mm, 5 mm]),
+    barb(1, length * 0.17, 5.5 mm), barb(-1, length * 0.17, 5.5 mm),
+    barb(1, length * 0.42, 5.5 mm), barb(-1, length * 0.42, 5.5 mm),
+    barb(1, length * 0.67, 4.5 mm), barb(-1, length * 0.67, 4.5 mm)
+  ], blend: 1.6 mm, detail: 0.35 mm)
+  // One flat side, so it prints lying down without supports
+  sketch flat_plan on yz(11.8 mm) { all = rect(100 mm, 100 mm) }
+  flat = cut(flat_plan, depth: 10 mm)
+  // The peg is flat on the same side, so it only fits its socket one way round
+  sketch peg_plan on xy(-10 mm) { peg = circle(d: 8 mm) - rect(4 mm, 12 mm, center: [3.8 mm, 0]) }
+  peg = extrude(peg_plan, 13 mm)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [1.8 mm, 0, 5 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

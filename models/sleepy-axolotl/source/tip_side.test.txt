@@ -1,0 +1,40 @@
+{
+ "title": "Tip sideways",
+ "format": "5.159",
+ "target": 2,
+ "body": "tail_tip",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dg9vifz2166136261;axis=z;parts=1st8g,6,0 3hrry,1,1 abuu1,1,0 di33l,1,1 hnqe5,2,0 kcsy6,2,0 qfo9f,1,0 ze0i6,1,0;3hrry:contact=-4.997,23.317,-4.997,3.197 -5.514,5.514,-5.514,1.809 0,13.113,0,13.113;di33l:contact=-4.997,23.317,-4.997,13.461 -5.514,5.514,-5.514,5.514 0,13.113,0,13.113;di33l:material=PLA;#=1i7z2zy",
+  "touches": "0=1;0:di33l=1;1=0",
+  "strength": "formed=",
+  "answer": "source=dg9vifz2166136261;axis=z;solid=1700735174;strength=427560066;up=[0,0,1];asked=726072392;seconds=12"
+ },
+ "partBox": [
+  [-5,-5.51,0],
+  [23.32,5.51,13.11]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Held barrel",
+   "faces": [
+    "barrel convex [0,0,1] from [-5,-5,3.8] to [4.07,5,7] 0t7z-10xk-89-eato-@725p"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Finger",
+   "faces": [
+    "tip freeform [0.12,0,0.13] from [10.11,-5.51,0] to [23.32,5.51,13.11] 0t7z-lpm3-225"
+   ],
+   "spot": ["20.36 mm","3.86 mm","3.39 mm"],
+   "force": [0,"-25 N",0],
+   "supports": false
+  }
+ ]
+}

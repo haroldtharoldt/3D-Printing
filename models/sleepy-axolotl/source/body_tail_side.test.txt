@@ -1,0 +1,77 @@
+{
+ "title": "Body at tail stop",
+ "format": "5.159",
+ "target": 2,
+ "body": "body",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dg9vifz2166136261;axis=z;parts=1st8g,6,6 3hrry,1,1 di33l,1,1 hnqe5,2,2 kcsy6,2,2 n4srw,1,1 qfo9f,1,1 ze0i6,1,1;1st8g:contact=-27.9,27.9,-27.9,-27.9,-19.9,3.2,11,15.9,-15.9,-11,-3.2,19.9,27.9,27.9 -48,28.1,-30.6,-30.6,-24.5,-24.5,-23.4,-23.4,-10.8,-10.8,-1.3,-1.3,1.5,1.5 0,38.7,8.5,8.5,14.3,14.3,20.2,20.2,35.1,35.1,38.7,38.7,38.7,38.7;3hrry:contact=-27.9,27.9,-14.3,14.1 -48,28.1,10.5,28.1 0,38.7,0,31.8;di33l:contact=-27.9,27.9,-5.9,27.9 -48,28.1,28.1,28.1 0,38.7,0,22.8;hnqe5:contact=-27.9,27.9,-27.9,10,-10,27.9 -48,28.1,8,8,25.7,25.7 0,38.7,0,0,13.2,13.2;kcsy6:contact=-27.9,27.9,-27.9,10,-10,27.9 -48,28.1,-12.9,-12.9,6.7,6.8 0,38.7,0,0,13.2,13.2;n4srw:contact=-27.9,27.9,14.4,27.9 -48,28.1,28.1,28.1 0,38.7,0,13.1;qfo9f:contact=-27.9,27.9,-20.1,20.1 -48,28.1,-47.7,-35.4 0,38.7,8.9,24.1;ze0i6:contact=-27.9,27.9,-24,24 -48,28.1,-44.2,-35.3 0,38.7,11,18;kcsy6:material=PLA;hnqe5:material=PLA;3hrry:material=PLA;3hrry:layout=1230,0,-0.1,31.1,15.9,55.9,76.1,38.7;#=z0ty0h",
+  "touches": "0=0;1=1;1:3hrry=1;2=1;2:3hrry=1;3=1;3:3hrry=1;4=1;4:3hrry=1;5=1;5:3hrry=1",
+  "strength": "formed=",
+  "answer": "source=dg9vifz2166136261;axis=z;solid=1408267991;strength=427560066;up=[0,0,1];asked=2819785779;seconds=41",
+  "edges": "16anmgi=x 6.54~6.54 -6.75~6.75 near max:6.75 max0:5.86,y 19.69~19.69 11.25~22.74 near max:22.74 min:11.25,z 4.6~4.6 3.65~9.85 near min:3.65 max:9.85|figure freeform [-0.75,0.14,-0.32] from [0.85,20.19,0] to [5.86,27.8,11.79] 0t7z-xghk-70-dhz5-z73t;1mo33rr=x 6.54~6.54 -6.75~6.75 near max:6.75 max0:5.86,y 19.69~19.69 11.25~22.74 near max:22.74 min:11.25,z 8.5~8.5 3.65~9.85 near max:9.85 min:3.65|figure freeform [-0.75,0.14,-0.32] from [0.85,20.19,0] to [5.86,27.8,11.79] 0t7z-xghk-70-dhz5-z73t"
+ },
+ "partBox": [
+  [-27.93,-48.01,0],
+  [27.93,28.1,38.69]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Held belly",
+   "faces": [
+    "floor flat [0,0,-1] from [-21.72,-42.91,0] to [21.71,26.34,0] 0t7z-lpm3-67-@yngr"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Stop 1",
+   "faces": [
+    "figure freeform [0.75,0.14,-0.32] from [-5.87,20.19,0] to [-0.85,27.8,11.79] 0t7z-nq4e-70-6wna-z73t"
+   ],
+   "spot": ["-5.22 mm","24.59 mm","3 mm"],
+   "force": ["-59.8 N","-10.5 N",0],
+   "supports": false
+  },
+  {
+   "name": "Stop 2",
+   "faces": [
+    "figure freeform [0.75,0.14,-0.32] from [-5.87,20.19,0] to [-0.85,27.8,11.79] 0t7z-nq4e-70-6wna-z73t"
+   ],
+   "spot": ["-5.22 mm","24.59 mm","5.4 mm"],
+   "force": ["-59.8 N","-10.5 N",0],
+   "supports": false
+  },
+  {
+   "name": "Stop 3",
+   "faces": [
+    "figure freeform [0.75,0.14,-0.32] from [-5.87,20.19,0] to [-0.85,27.8,11.79] 0t7z-nq4e-70-6wna-z73t"
+   ],
+   "spot": ["-5.22 mm","24.59 mm","7.8 mm"],
+   "force": ["-59.8 N","-10.5 N",0],
+   "supports": false
+  },
+  {
+   "name": "Barrel 1",
+   "faces": [
+    "tail_socket hole [0,0,1] from [-6.75,11.25,3.65] to [6.75,22.74,9.85] 0t7z-kcpd-126-h1hr-hoeh-@8ld6"
+   ],
+   "spot": ["6.54 mm","19.69 mm","4.6 mm"],
+   "force": ["77.9 N","20.1 N",0],
+   "supports": false
+  },
+  {
+   "name": "Barrel 2",
+   "faces": [
+    "tail_socket hole [0,0,1] from [-6.75,11.25,3.65] to [6.75,22.74,9.85] 0t7z-kcpd-126-h1hr-hoeh-@8ld6"
+   ],
+   "spot": ["6.54 mm","19.69 mm","8.5 mm"],
+   "force": ["77.9 N","20.1 N",0],
+   "supports": false
+  }
+ ]
+}

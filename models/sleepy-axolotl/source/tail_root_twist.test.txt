@@ -1,0 +1,39 @@
+{
+ "title": "Tail root twist",
+ "format": "5.159",
+ "target": 2,
+ "body": "tail_1",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dg9vifz2166136261;axis=z;parts=1st8g,6,0 abuu1,1,1 di33l,1,1 hnqe5,2,2 kcsy6,2,1 n4srw,1,0 qfo9f,1,0 ze0i6,1,0;abuu1:contact=-6.3,32.3,-6.3,13.4 -10.2,13.6,-10.2,13.6 0,31.8,0,31.8;di33l:contact=-6.3,32.3,9.9,32.3 -10.2,13.6,-10.2,9.3 0,31.8,0,22.8;hnqe5:contact=-6.3,32.3,-6.3,-6.3,6.4,11.9 -10.2,13.6,-10.2,8.7,-9,13.6 0,31.8,0,0,13.2,13.2;kcsy6:contact=-6.3,32.3,-6.3,-6.3 -10.2,13.6,-10.2,-10.2 0,31.8,0,13.2;abuu1:material=PLA;di33l:layout=805,0,25.3,-10.6,11.4,38.6,23.9,31.8;#=7g8r42",
+  "touches": "0=1;0:abuu1=1;1=1;1:di33l=1",
+  "strength": "formed=",
+  "answer": "source=dg9vifz2166136261;axis=z;solid=4002223880;strength=427560066;up=[0,0,1];asked=3759047125;seconds=21"
+ },
+ "partBox": [
+  [-6.3,-10.25,0],
+  [32.28,13.61,31.82]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Held barrel",
+   "faces": [
+    "barrel convex [0,0,1] from [-6.3,-6.3,3.8] to [5.1,6.3,9.4] 0t7z-10xk-124-eato-@725p"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Twist",
+   "faces": [
+    "socket hole [0,0,1] from [14.15,-6.37,3.65] to [27.05,6.45,9.85] 0t7z-bqqz-114-8370-zunl-@wnt9"
+   ],
+   "torque": ["450 N·mm",0,0],
+   "supports": false
+  }
+ ]
+}

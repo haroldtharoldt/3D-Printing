@@ -1,0 +1,25 @@
+partdown 3
+part "Tail tip, Milky Pink" {
+  material "PLA"
+  color "#f2b8c6"
+  made by print(multicolor: true, walls: 8, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A soft tapered tip
+  tip = sculpt([
+    // A soft rounded fin along the top
+    slab(ellipse(9 mm, 9 mm), 3.4 mm, on: xz, at: [15.6 mm, 0, 8.6 mm], round: 2.2 mm),
+    limb([[14.8 mm, 0, 4.9 mm], [17 mm, 0, 4.4 mm], [19.8 mm, 0, 3.3 mm]], d: [11 mm, 10 mm, 7 mm], blend: 1 mm)
+  ], detail: 0.4 mm)
+  // Level the underside so it sits flat on the plate
+  sketch floor_plan on xy { all = rect(200 mm, 200 mm) }
+  floor = cut(floor_plan, depth: 30 mm)
+  // The barrel that turns inside the piece in front
+  sketch barrel_section on xz { barrel = polygon([[0, 0], [3.20 mm, 0], [3.20 mm, 2 mm], [5.0 mm, 3.8 mm], [5.0 mm, 7.00 mm], [1.2 mm, 10.80 mm], [0, 10.80 mm]]) }
+  barrel = revolve(barrel_section, axis: y)
+  // The neck joins the barrel to the rest of the piece
+  sketch neck_section on yz(0 mm) { neck = polygon([[-2.9 mm, 0], [2.9 mm, 0], [2.9 mm, 7.10 mm], [1.60 mm, 8.4 mm], [-1.60 mm, 8.4 mm], [-2.9 mm, 7.10 mm]]) }
+  neck = extrude(neck_section, 15 mm)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
