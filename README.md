@@ -18,4 +18,4 @@ Bambu Studio writes `DesignerUserId` into `3D/3dmodel.model` in the project file
 
 ## License
 
-[CC BY 4.0](LICENSE). You can use, share and remix everything here, including commercially, if you credit `haroldtharoldt`, link to this repo and the license, and say what you changed.
+[CC BY-NC 4.0](LICENSE). You can use, share and remix everything here for noncommercial purposes if you credit `haroldtharoldt`, link to this repo and the license, and say what you changed. Selling the files or prints made from them isn't covered.
