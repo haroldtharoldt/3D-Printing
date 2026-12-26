@@ -2,6 +2,8 @@
 
 Jointed baby axolotl, about 100 mm long. Each leg swings up and down, and the tail bends sideways at three joints. The six gills are printed separately and glued in.
 
+> **Untested:** v1 has no recorded print yet. Joint fit and strength come from modeling and simulation only, and the tail is the weakest point. Print one test copy and check every joint and gill before giving it to a child.
+
 ## Files
 
 - `print/sleepy-axolotl-v1.3mf`: Bambu Studio project for two axolotls. Plate 1 has the bodies, plate 2 has all 12 gills.

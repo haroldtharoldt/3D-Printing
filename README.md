@@ -15,3 +15,7 @@ Models, print files and notes for a Bambu Lab A1 with AMS lite (0.4 mm nozzle).
 
 Keep names, photos of people, and account or printer IDs out of file names, notes and 3MF files.
 Bambu Studio writes `DesignerUserId` into `3D/3dmodel.model` in the project files it saves, so clear it in each 3MF first.
+
+## License
+
+[CC BY 4.0](LICENSE). You can use, share and remix everything here, including commercially, if you credit `haroldtharoldt`, link to this repo and the license, and say what you changed.
